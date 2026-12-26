@@ -6,9 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "android:add": "cap add android",
+    "android:sync": "cap sync android"
   },
   "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3",
     "@supabase/supabase-js": "2.57.4",
     "lucide-react": "0.468.0",
     "next": "15.5.9",
@@ -16,6 +20,7 @@
     "react-dom": "19.1.1"
   },
   "devDependencies": {
+    "@capacitor/cli": "7.4.3",
     "@types/node": "22.15.30",
     "@types/react": "19.1.8",
     "@types/react-dom": "19.1.7",
