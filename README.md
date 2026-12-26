@@ -64,3 +64,18 @@ Import this GitHub repository into Vercel, add the two environment variables abo
 - Balance changes, transfers, loan creation and repayments use database functions so the balance update and transaction record happen atomically.
 - All money columns use PostgreSQL `numeric(18,2)`.
 - This app records balances manually. It does not connect to banks or initiate real bank transfers.
+
+
+## 6. Build and download the Android APK
+
+The repository includes a GitHub Actions workflow that builds a debug APK whenever code is pushed to `main`, or when started manually.
+
+1. Open the repository **Settings → Secrets and variables → Actions**.
+2. Add these two **Repository secrets** using the same values configured in Vercel:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+3. Open the **Actions** tab and select **Android APK**.
+4. Open the latest successful run and scroll to **Artifacts**.
+5. Download `asset-manager-debug-apk`, extract the ZIP, and install `app-debug.apk` on your Android device.
+
+The APK is a debug-signed installable build for testing. It is not a Play Store release. Keep the Supabase service-role key out of GitHub secrets used by this frontend build; only the publishable/anon key belongs here.
